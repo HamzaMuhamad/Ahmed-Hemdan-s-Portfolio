@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SelectedCut } from "../../data/selectedCuts";
 import { formatTimecode } from "../../lib/timecode";
+import { withBasePath } from "@/lib/siteConfig";
 
 interface CutMonitorProps {
   cut: SelectedCut;
@@ -59,6 +60,8 @@ function CutVideoPanel({
   const isMp4 = source ? isMp4VideoUrl(source) : false;
   const embeddedVideoSource =
     source && !isMp4 ? getEmbeddedVideoSource(source) : null;
+  const mediaSource = source?.startsWith("/") ? withBasePath(source) : source;
+  const thumbnailSource = withBasePath(thumbnailImagePath);
 
   useEffect(() => {
     const panelElement = panelRef.current;
@@ -100,7 +103,7 @@ function CutVideoPanel({
             aria-label={`Play ${brandName} ${title} video`}
           >
             <Image
-              src={thumbnailImagePath}
+              src={thumbnailSource}
               alt=""
               fill
               sizes="(max-width: 720px) 50vw, 280px"
@@ -125,11 +128,11 @@ function CutVideoPanel({
             playsInline
             controls
             preload="metadata"
-            poster={thumbnailImagePath}
+            poster={thumbnailSource}
             className="absolute inset-0 h-full w-full object-cover"
             onError={() => setFailedVideoSource(source)}
           >
-            <source src={source} type="video/mp4" />
+            <source src={mediaSource} type="video/mp4" />
           </video>
         )}
 
@@ -145,14 +148,14 @@ function CutVideoPanel({
         {source && !isMp4 && !embeddedVideoSource && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[var(--bg)] p-4">
             <Image
-              src={thumbnailImagePath}
+              src={thumbnailSource}
               alt={thumbnailAltText}
               fill
               sizes="(max-width: 720px) 50vw, 280px"
               className="object-cover"
             />
             <a
-              href={source}
+              href={mediaSource}
               target="_blank"
               rel="noopener noreferrer"
               className="relative z-10 rounded bg-[var(--rasp)] px-4 py-2 text-sm font-medium text-[var(--on-rasp)]"
@@ -169,7 +172,7 @@ function CutVideoPanel({
           >
             <p>Could not load this video. Check that the file exists and the URL is correct.</p>
             <a
-              href={source}
+              href={mediaSource}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--rasp)] underline underline-offset-2"
@@ -182,7 +185,7 @@ function CutVideoPanel({
 
       {source && embeddedVideoSource && (
         <a
-          href={source}
+          href={mediaSource}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-2 block text-center text-xs text-[var(--ink-muted)] underline underline-offset-2"

@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { PRIMARY_NAVIGATION_ITEMS } from "../../data/navigation";
+import { withBasePath } from "@/lib/siteConfig";
 
 const footerNameWords = [
   {
@@ -248,13 +250,17 @@ export default function PortfolioFooter() {
           <path d="M0 72 C360 28 1080 28 1440 72 L1440 120 L0 120 Z" />
         </svg>
         <div className="portfolio-footer-top-row">
-          <img className="w-25" src="/images/EnglishLogo.png" alt="Laqta Logo" />
+          <img
+            className="w-25"
+            src={withBasePath("/images/EnglishLogo.png")}
+            alt="Laqta Logo"
+          />
 
           <nav className="portfolio-footer-navigation" aria-label="Footer navigation">
             {PRIMARY_NAVIGATION_ITEMS.map((navigationItem) => (
-              <a href={navigationItem.href} key={navigationItem.label}>
+              <Link href={navigationItem.href} key={navigationItem.label}>
                 {navigationItem.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -299,7 +305,11 @@ export default function PortfolioFooter() {
 
         <div className="footer-bottom-row">
           <p className="flex gap-1 items-center">© 2026 Ahmed Hemdan · 
-            <img className="w-10" src="/images/EnglishLogo.png" alt="Laqta Logo" />
+            <img
+              className="w-10"
+              src={withBasePath("/images/EnglishLogo.png")}
+              alt="Laqta Logo"
+            />
           </p>
 
 

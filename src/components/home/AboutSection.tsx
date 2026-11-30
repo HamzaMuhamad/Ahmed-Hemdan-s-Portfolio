@@ -6,6 +6,7 @@ import {
   aboutPortraitPath,
   portraitFadeStartPercentage,
 } from "../../data/aboutContent";
+import { withBasePath } from "@/lib/siteConfig";
 
 export default function AboutSection() {
   return (
@@ -15,7 +16,7 @@ export default function AboutSection() {
         style={{ "--portrait-fade-start": `${portraitFadeStartPercentage}%` } as CSSProperties}
       >
         <Image
-          src={aboutPortraitPath}
+          src={withBasePath(aboutPortraitPath)}
           alt={aboutPortraitAltText}
           fill
           sizes="(max-width: 720px) 92vw, 60vw"

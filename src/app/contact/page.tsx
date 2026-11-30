@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApertureMark } from "@/components/ApertureMark";
 import { ContactForm } from "@/components/ContactForm";
+import { SITE_BASE_URL, withBasePath } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Book a video ad edit with Ahmed Hemdan (Laqta). Send your brief or reach out directly.",
   alternates: {
-    canonical: "/contact",
+    canonical: `${SITE_BASE_URL}/contact/`,
   },
 };
 
@@ -121,7 +122,11 @@ export default function ContactPage() {
 
       <footer className="contact-page-footer">
         <Link className="contact-footer-brand" href="/" aria-label="Laqta home">
-          <img className="w-10" src="/images/EnglishLogo.png" alt="Laqta Logo" />
+          <img
+            className="w-10"
+            src={withBasePath("/images/EnglishLogo.png")}
+            alt="Laqta Logo"
+          />
           <span className="contact-footer-name">Ahmad Hamdan</span>
         </Link>
         <Link className="contact-footer-back-link" href="/">

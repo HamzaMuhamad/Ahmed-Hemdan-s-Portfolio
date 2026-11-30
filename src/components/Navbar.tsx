@@ -15,6 +15,7 @@ import {
   PRIMARY_CALL_TO_ACTION,
   PRIMARY_NAVIGATION_ITEMS,
 } from "@/data/navigation";
+import { BASE_PATH, withBasePath } from "@/lib/siteConfig";
 
 const MOBILE_BREAKPOINT_PX = 720;
 const CLIENT_DISPLAY_NAME = "Ahmad Hamdan";
@@ -58,14 +59,14 @@ function dispatchPinnedSceneNavigationRequest(
   if (!navigationHref.startsWith("/#")) return;
 
   // On another page, let <Link> navigate home first.
-  if (window.location.pathname !== "/") return;
+  if (window.location.pathname !== (BASE_PATH ? `${BASE_PATH}/` : "/")) return;
 
   event.preventDefault();
   const sectionId = navigationHref.slice(2);
 
   // Avoid duplicate history entries when the hash is already in the URL.
   if (window.location.hash !== `#${sectionId}`) {
-    window.history.pushState(null, "", navigationHref);
+    window.history.pushState(null, "", withBasePath(navigationHref));
   }
 
   const eventName =
@@ -200,7 +201,7 @@ export function Navbar() {
           >
             <Image
               className="max-w-13"
-              src="/images/EnglishLogo.png"
+              src={withBasePath("/images/EnglishLogo.png")}
               alt="Laqta Logo"
               width={52}
               height={52}

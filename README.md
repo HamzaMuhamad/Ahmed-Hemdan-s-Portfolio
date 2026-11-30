@@ -1,9 +1,23 @@
-# Lakta – Ahmed Hemdan Portfolio Design — entire project
+# Laqta – Ahmed Hemdan Portfolio
 
-This project’s pages, files, and uploads as this browser tab had them at export.
-Anything left out is listed below.
+The current site is a Next.js portfolio; the Design Canvas export files still
+in the repository are retained as legacy design references.
 
-## Contents
+## Build and deploy the Next.js portfolio
+
+The current app is a static export for GitHub Pages. Run `npm ci` and then
+`npm run build`; Next.js writes the deployable site to `out/`. The workflow in
+`.github/workflows/deploy.yml` publishes that folder when changes are pushed to
+`main` (or when started manually). In the repository’s **Settings → Pages**,
+set the source to **GitHub Actions**.
+
+The default base path targets the repository URL
+`/Ahmed-Hemdan-s-Portfolio`. For another hosting path, set
+`NEXT_PUBLIC_BASE_PATH` when building (use an empty value for a domain-root
+deployment). Set `NEXT_PUBLIC_SITE_URL` to the complete public site URL for
+canonical metadata, the sitemap, and `robots.txt`.
+
+## Legacy design-canvas export
 
 - `Main.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes

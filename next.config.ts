@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./src/lib/siteConfig";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  output: "export",                       // builds static files into /out
-  images: { unoptimized: true },          // Pages has no image optimizer
-  basePath: "/Ahmed-Hemdan-s-Portfolio",  // your repo name
-  assetPrefix: "/Ahmed-Hemdan-s-Portfolio/",
+  output: "export",
+  images: { unoptimized: true },
+  basePath: BASE_PATH,
+  assetPrefix: BASE_PATH ? `${BASE_PATH}/` : undefined,
   trailingSlash: true,
 };
 

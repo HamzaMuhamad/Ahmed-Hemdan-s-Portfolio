@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import Image from "next/image";
 import type { SelectedCut } from "../../data/selectedCuts";
 import { getClipCenterPercentage } from "../../lib/timecode";
+import { withBasePath } from "@/lib/siteConfig";
 
 /**
  * Bottom timeline – one clickable button per cut, proportional to durationSeconds.
@@ -103,7 +104,7 @@ export default function CutTimeline({
             >
               {/* Thumbnail */}
               <Image
-                src={cut.thumbnailImagePath}
+                src={withBasePath(cut.thumbnailImagePath)}
                 alt={cut.thumbnailAltText}
                 fill
                 className="object-cover"

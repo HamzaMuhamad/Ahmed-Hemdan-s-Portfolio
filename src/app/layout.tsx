@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces, Lalezar } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { SITE_BASE_URL } from "@/lib/siteConfig";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -21,10 +22,10 @@ const lalezar = Lalezar({
   variable: "--font-lalezar",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const canonicalHomeUrl = `${SITE_BASE_URL}/`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(canonicalHomeUrl),
   title: {
     default: "Laqta – Ahmed Hemdan | Performance Video Ad Editor",
     template: "%s | Laqta – Ahmed Hemdan",
@@ -40,12 +41,12 @@ export const metadata: Metadata = {
     "Laqta",
   ],
   alternates: {
-    canonical: "/",
+    canonical: canonicalHomeUrl,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
+    url: canonicalHomeUrl,
     siteName: "Laqta – Ahmed Hemdan",
     title: "Laqta – Ahmed Hemdan | Ads that stop the scroll",
     description:

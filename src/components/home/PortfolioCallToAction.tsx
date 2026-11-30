@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 // PLACEHOLDER: Confirm the reply time, consultation offer, and revision policy before publishing.
@@ -322,7 +323,7 @@ export default function PortfolioCallToAction() {
             className="h-8 w-px origin-top bg-[color:rgba(243,233,220,0.48)]"
             aria-hidden="true"
           />
-          <a
+          <Link
             ref={callToActionButtonRef}
             className="group inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[var(--terra)] px-7 py-4 font-sans text-base font-semibold text-[var(--bg)] shadow-[0_12px_34px_rgba(0,0,0,0.2)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-[var(--rasp)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--bg)] motion-reduce:transition-none sm:px-9 sm:text-lg"
             href="/contact"
@@ -334,7 +335,7 @@ export default function PortfolioCallToAction() {
             >
               ↗
             </span>
-          </a>
+          </Link>
 
           <ul           className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {callToActionTrustItems.map((trustItem) => (
