@@ -1,0 +1,47 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# env files
+.env*
+!.env.example
+
+# cloud / credentials
+.aws/
+
+# AI tools and local runtime
+.agents/
+.codex/
+_runtime/
+GEMINI.*
+AGENTS.md
+canvas.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# deployment / editor
+.vercel
+.idea/
+
+# Descriptive files
+docs/
