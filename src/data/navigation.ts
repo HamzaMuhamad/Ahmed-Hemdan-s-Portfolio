@@ -5,11 +5,11 @@ export interface NavigationItem {
 }
 
 export const ABOUT_NAVIGATION_REQUEST_EVENT = "about-navigation-request";
-export const CLIENTS_NAVIGATION_REQUEST_EVENT = "clients-navigation-request";
+export const WORKS_NAVIGATION_REQUEST_EVENT = "works-navigation-request";
 
 export const PRIMARY_NAVIGATION_ITEMS: readonly NavigationItem[] = [
   {
-    label: "Work",
+    label: "Selected Cuts",
     href: "/#next",
     description: "Selected ad cuts & metrics",
   },
@@ -20,10 +20,9 @@ export const PRIMARY_NAVIGATION_ITEMS: readonly NavigationItem[] = [
     description: "3-second hook craft & pacing",
   },
   {
-    // PLACEHOLDER_LINK: Target #clients section on / is not built yet (see GEMINI.md).
-    label: "Clients",
-    href: "/#clients",
-    description: "Brand collaborations & proof",
+    label: "Works",
+    href: "/#works",
+    description: "Featured video projects",
   },
   {
     label: "Contact",

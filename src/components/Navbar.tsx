@@ -11,9 +11,9 @@ import {
 } from "react";
 import {
   ABOUT_NAVIGATION_REQUEST_EVENT,
-  CLIENTS_NAVIGATION_REQUEST_EVENT,
   PRIMARY_CALL_TO_ACTION,
   PRIMARY_NAVIGATION_ITEMS,
+  WORKS_NAVIGATION_REQUEST_EVENT,
 } from "@/data/navigation";
 import { BASE_PATH, withBasePath } from "@/lib/siteConfig";
 
@@ -72,8 +72,8 @@ function dispatchPinnedSceneNavigationRequest(
   const eventName =
     navigationHref === "/#about"
       ? ABOUT_NAVIGATION_REQUEST_EVENT
-      : navigationHref === "/#clients"
-        ? CLIENTS_NAVIGATION_REQUEST_EVENT
+      : navigationHref === "/#works"
+        ? WORKS_NAVIGATION_REQUEST_EVENT
         : undefined;
 
   // Pinned scenes handle their own scrolling through these events.

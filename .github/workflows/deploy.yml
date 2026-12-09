@@ -27,8 +27,16 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Exclude the server endpoint from the static Pages build
+        run: rm -f src/app/api/contact/route.ts
       - name: Build static export
         run: npm run build
+        env:
+          NEXT_STATIC_EXPORT: "true"
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH || format('/{0}', github.event.repository.name) }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          NEXT_PUBLIC_CONTACT_API_URL: ${{ vars.NEXT_PUBLIC_CONTACT_API_URL }}
+          NEXT_PUBLIC_PROVIDER_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_PROVIDER_WHATSAPP_NUMBER }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

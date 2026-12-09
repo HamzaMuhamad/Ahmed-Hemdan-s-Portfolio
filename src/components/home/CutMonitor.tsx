@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SelectedCut } from "../../data/selectedCuts";
-import { formatTimecode } from "../../lib/timecode";
 import { withBasePath } from "@/lib/siteConfig";
 
 interface CutMonitorProps {
@@ -10,7 +9,6 @@ interface CutMonitorProps {
 
 interface CutVideoPanelProps {
   brandName: string;
-  title: string;
   source?: string;
   thumbnailImagePath: string;
   thumbnailAltText: string;
@@ -47,14 +45,12 @@ function getEmbeddedVideoSource(videoUrl: string) {
 
 function CutVideoPanel({
   brandName,
-  title,
   source,
   thumbnailImagePath,
   thumbnailAltText,
 }: CutVideoPanelProps) {
   const [failedVideoSource, setFailedVideoSource] = useState<string | null>(null);
   const [isPanelVisible, setIsPanelVisible] = useState(false);
-  const [isVideoRequested, setIsVideoRequested] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const isMp4 = source ? isMp4VideoUrl(source) : false;
@@ -70,7 +66,6 @@ function CutVideoPanel({
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsPanelVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) setIsVideoRequested(false);
       },
       { threshold: 0.1 },
     );
@@ -85,44 +80,17 @@ function CutVideoPanel({
 
   return (
     <section ref={panelRef} className="min-w-0">
-      <h3 className="mb-2 text-center text-sm font-medium text-[var(--ink)]">
-        {title}
-      </h3>
-      <div className="relative aspect-[9/16] overflow-hidden rounded-lg bg-[var(--surface)]">
+      <div className="selected-cuts-video-player relative overflow-hidden rounded-lg bg-[var(--surface)]">
         {!source && (
           <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-[var(--ink-muted)]">
-            Raw footage URL not provided.
+            Video URL not provided.
           </div>
         )}
 
-        {source && (isMp4 || embeddedVideoSource) && !isVideoRequested && (
-          <button
-            type="button"
-            className="absolute inset-0 z-10 grid place-items-center overflow-hidden border-0 p-0 text-[var(--bg)]"
-            onClick={() => setIsVideoRequested(true)}
-            aria-label={`Play ${brandName} ${title} video`}
-          >
-            <Image
-              src={thumbnailSource}
-              alt=""
-              fill
-              sizes="(max-width: 720px) 50vw, 280px"
-              className="object-cover"
-            />
-            <span
-              className="absolute inset-0 bg-[rgba(43,27,29,0.22)]"
-              aria-hidden="true"
-            />
-            <span className="relative z-10 rounded-full bg-[rgba(43,27,29,0.78)] px-4 py-2 font-sans text-sm font-medium text-white">
-              Play
-            </span>
-          </button>
-        )}
-
-        {source && isMp4 && isVideoRequested && failedVideoSource !== source && (
+        {source && isMp4 && isPanelVisible && failedVideoSource !== source && (
           <video
             ref={videoRef}
-            autoPlay={isPanelVisible}
+            autoPlay
             muted
             loop
             playsInline
@@ -136,10 +104,10 @@ function CutVideoPanel({
           </video>
         )}
 
-        {source && embeddedVideoSource && isPanelVisible && isVideoRequested && (
+        {source && embeddedVideoSource && isPanelVisible && (
           <iframe
             src={embeddedVideoSource}
-            title={`${brandName} ${title}`}
+            title={`${brandName} featured cut`}
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             className="absolute inset-0 h-full w-full border-0"
           />
@@ -160,7 +128,7 @@ function CutVideoPanel({
               rel="noopener noreferrer"
               className="relative z-10 rounded bg-[var(--rasp)] px-4 py-2 text-sm font-medium text-[var(--on-rasp)]"
             >
-              Open {title}
+              Open featured cut
             </a>
           </div>
         )}
@@ -200,31 +168,12 @@ function CutVideoPanel({
 export default function CutMonitor({ cut }: CutMonitorProps) {
   return (
     <div className="w-full">
-      <div className="mb-3 text-center">
-        <h3 className="text-lg font-medium text-[var(--ink)]">
-          {cut.brandName}
-        </h3>
-        <p className="text-sm text-[var(--ink-muted)]">
-          {cut.adFormat} · {formatTimecode(cut.durationSeconds)}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <CutVideoPanel
-          brandName={cut.brandName}
-          title="Final cut"
-          source={cut.finalCutVideoUrl}
-          thumbnailImagePath={cut.thumbnailImagePath}
-          thumbnailAltText={cut.thumbnailAltText}
-        />
-        <CutVideoPanel
-          brandName={cut.brandName}
-          title="Raw footage"
-          source={cut.rawFootageVideoUrl}
-          thumbnailImagePath={cut.thumbnailImagePath}
-          thumbnailAltText={cut.thumbnailAltText}
-        />
-      </div>
+      <CutVideoPanel
+        brandName={cut.brandName}
+        source={cut.finalCutVideoUrl}
+        thumbnailImagePath={cut.thumbnailImagePath}
+        thumbnailAltText={cut.thumbnailAltText}
+      />
     </div>
   );
 }

@@ -2,55 +2,43 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { clientTestimonials } from "../../data/clientTestimonials";
+import { featuredVideos } from "../../data/featuredVideos";
 import {
   ABOUT_NAVIGATION_REQUEST_EVENT,
-  CLIENTS_NAVIGATION_REQUEST_EVENT,
+  WORKS_NAVIGATION_REQUEST_EVENT,
 } from "../../data/navigation";
-import ClientTestimonials from "./ClientTestimonials";
+import FeaturedVideos from "./FeaturedVideos";
 import AboutSection from "./AboutSection";
-import TestimonialCard from "./TestimonialCard";
+import FeaturedVideoCard from "./FeaturedVideoCard";
 
-function DecorativeTestimonialsCopy({
-  isMarqueePaused,
-}: {
-  isMarqueePaused: boolean;
-}) {
-  const secondMarqueeSequence = [
-    ...clientTestimonials.slice(1),
-    clientTestimonials[0],
-  ];
-  const testimonialMarqueeRows = [
-    { direction: "left", testimonials: clientTestimonials },
-    { direction: "right", testimonials: secondMarqueeSequence },
+function DecorativeFeaturedVideosCopy() {
+  const featuredVideoMarqueeRows = [
+    { direction: "left", featuredVideos },
   ] as const;
 
   return (
-    <div className="about-split-testimonials-copy">
-      <div className="client-testimonials-content">
-        <div className="client-testimonials-heading-row">
-          <div className="client-testimonials-title-group">
-            <h2>Clients, in their words</h2>
-            <span className="client-testimonials-sample-badge">Sample testimonials</span>
+    <div className="about-split-featured-videos-copy">
+      <div className="featured-videos-content">
+        <div className="featured-videos-heading-row">
+          <div className="featured-videos-title-group">
+            <h2>Featured Videos</h2>
+            <span className="featured-videos-sample-badge">Sample videos</span>
           </div>
-          <span className="client-testimonials-motion-toggle">
-            {isMarqueePaused ? "Play" : "Pause"}
-          </span>
         </div>
-        <div className="client-testimonials-marquees" aria-hidden="true">
-          {testimonialMarqueeRows.map(({ direction, testimonials }) => (
+        <div className="featured-videos-marquees" aria-hidden="true">
+          {featuredVideoMarqueeRows.map(({ direction, featuredVideos }) => (
             <div
               key={direction}
-              className={`testimonial-marquee-row testimonial-marquee-row--${direction} is-marquee-motion-enabled${isMarqueePaused ? " is-paused" : ""}`}
-              style={{ "--testimonial-marquee-duration": "50s" } as CSSProperties}
+              className={`featured-video-marquee-row featured-video-marquee-row--${direction} is-marquee-motion-enabled`}
+              style={{ "--featured-video-marquee-duration": "50s" } as CSSProperties}
             >
-              <div className="testimonial-marquee-track">
+              <div className="featured-video-marquee-track">
                 {[0, 1].map((duplicateIndex) => (
-                  <div className="testimonial-marquee-set" key={duplicateIndex}>
-                    {testimonials.map((testimonial) => (
-                      <TestimonialCard
-                        key={`${testimonial.id}-${duplicateIndex}`}
-                        testimonial={testimonial}
+                  <div className="featured-video-marquee-set" key={duplicateIndex}>
+                    {featuredVideos.map((featuredVideo) => (
+                      <FeaturedVideoCard
+                        key={`${featuredVideo.id}-${duplicateIndex}`}
+                        featuredVideo={featuredVideo}
                         isHiddenFromAssistiveTech
                       />
                     ))}
@@ -69,11 +57,9 @@ export default function AboutSplitTransition() {
   const aboutSectionStageRef = useRef<HTMLDivElement>(null);
   const previousSectionLeftHalfRef = useRef<HTMLDivElement>(null);
   const previousSectionRightHalfRef = useRef<HTMLDivElement>(null);
-  const splitCaretRef = useRef<HTMLDivElement>(null);
   const aboutLayerRef = useRef<HTMLDivElement>(null);
-  const requestedPinnedSceneRef = useRef<"about" | "clients" | null>(null);
+  const requestedPinnedSceneRef = useRef<"about" | "works" | null>(null);
   const [isTransitionReady, setIsTransitionReady] = useState(false);
-  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
 
   useEffect(() => {
     const aboutSectionStage = aboutSectionStageRef.current;
@@ -102,7 +88,7 @@ export default function AboutSplitTransition() {
             if (requestedPinnedSceneRef.current !== requestedPinnedScene) return;
             window.scrollTo({
               top:
-                requestedPinnedScene === "clients"
+                requestedPinnedScene === "works"
                   ? scrollTrigger.start
                   : Math.max(scrollTrigger.start, scrollTrigger.end - 1),
               behavior: "smooth",
@@ -124,8 +110,8 @@ export default function AboutSplitTransition() {
       requestedPinnedSceneRef.current =
         window.location.hash === "#about"
           ? "about"
-          : window.location.hash === "#clients"
-            ? "clients"
+          : window.location.hash === "#works" || window.location.hash === "#clients"
+            ? "works"
             : null;
       scrollToRequestedPinnedScene();
     }
@@ -135,8 +121,8 @@ export default function AboutSplitTransition() {
       scrollToRequestedPinnedScene();
     }
 
-    function handleClientsNavigationRequest() {
-      requestedPinnedSceneRef.current = "clients";
+    function handleWorksNavigationRequest() {
+      requestedPinnedSceneRef.current = "works";
       scrollToRequestedPinnedScene();
     }
 
@@ -148,8 +134,8 @@ export default function AboutSplitTransition() {
       requestedPinnedSceneRef.current =
         clickedLink.hash === "#about"
           ? "about"
-          : clickedLink.hash === "#clients"
-            ? "clients"
+          : clickedLink.hash === "#works" || clickedLink.hash === "#clients"
+            ? "works"
             : null;
       scrollToRequestedPinnedScene();
     }
@@ -157,8 +143,8 @@ export default function AboutSplitTransition() {
     requestedPinnedSceneRef.current =
       window.location.hash === "#about"
         ? "about"
-        : window.location.hash === "#clients"
-          ? "clients"
+        : window.location.hash === "#works" || window.location.hash === "#clients"
+          ? "works"
           : null;
     document.addEventListener("click", handleNavigationLinkClick);
     window.addEventListener(
@@ -166,8 +152,8 @@ export default function AboutSplitTransition() {
       handleAboutNavigationRequest,
     );
     window.addEventListener(
-      CLIENTS_NAVIGATION_REQUEST_EVENT,
-      handleClientsNavigationRequest,
+      WORKS_NAVIGATION_REQUEST_EVENT,
+      handleWorksNavigationRequest,
     );
     window.addEventListener("hashchange", handleAboutHashNavigation);
     window.addEventListener("popstate", handleAboutHashNavigation);
@@ -191,18 +177,17 @@ export default function AboutSplitTransition() {
           const previousSectionContent = aboutSectionStage.querySelector(
             ".about-split-previous-content",
           );
-          const splitCaret = splitCaretRef.current;
           const aboutLayer = aboutLayerRef.current;
           if (
             !previousSectionLeftHalf ||
             !previousSectionRightHalf ||
             !previousSectionContent ||
-            !splitCaret ||
             !aboutLayer
           ) {
             return;
           }
 
+          const splitTransitionStartPosition = 0.52;
           const animationContext = gsap.context(() => {
             const splitScrollTimeline = gsap.timeline({
               scrollTrigger: {
@@ -212,12 +197,14 @@ export default function AboutSplitTransition() {
                 pin: true,
                 scrub: 0.6,
                 onUpdate: (scrollTriggerInstance) => {
-                  const testimonialsHaveBeenCut =
+                  const featuredVideosHaveBeenCut =
                     scrollTriggerInstance.progress >= 0.42;
                   previousSectionContent.setAttribute(
                     "aria-hidden",
-                    String(testimonialsHaveBeenCut),
+                    String(featuredVideosHaveBeenCut),
                   );
+                  aboutLayer.style.pointerEvents =
+                    scrollTriggerInstance.progress >= 0.92 ? "auto" : "none";
                 },
               },
             });
@@ -226,27 +213,41 @@ export default function AboutSplitTransition() {
               .to(
                 previousSectionContent,
                 { autoAlpha: 0, duration: 0.12, ease: "none" },
-                0.42,
+                splitTransitionStartPosition,
               )
-              .fromTo(splitCaret, { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "none" }, 0)
-              .to(splitCaret, { autoAlpha: 0, duration: 0.08, ease: "none" }, 0.44)
               .fromTo(
                 previousSectionLeftHalf,
-                { xPercent: 0 },
-                { xPercent: -100, duration: 0.5, ease: "power2.inOut" },
-                0.42,
+                {
+                  xPercent: 0,
+                  boxShadow: "0 0 0 rgba(43, 27, 29, 0)",
+                },
+                {
+                  xPercent: -100,
+                  boxShadow: "10px 0 40px rgba(43, 27, 29, 0.28)",
+                  duration: 0.5,
+                  ease: "power2.inOut",
+                },
+                splitTransitionStartPosition,
               )
               .fromTo(
                 previousSectionRightHalf,
-                { xPercent: 0 },
-                { xPercent: 100, duration: 0.5, ease: "power2.inOut" },
-                0.42,
+                {
+                  xPercent: 0,
+                  boxShadow: "0 0 0 rgba(43, 27, 29, 0)",
+                },
+                {
+                  xPercent: 100,
+                  boxShadow: "-10px 0 40px rgba(43, 27, 29, 0.28)",
+                  duration: 0.5,
+                  ease: "power2.inOut",
+                },
+                splitTransitionStartPosition,
               )
               .fromTo(
                 aboutLayer,
                 { scale: 0.93 },
                 { scale: 1, duration: 0.5, ease: "power2.out" },
-                0.42,
+                splitTransitionStartPosition,
               )
               .fromTo(
                 aboutLayer.querySelectorAll<HTMLElement>("[data-about-reveal]"),
@@ -258,9 +259,8 @@ export default function AboutSplitTransition() {
                   stagger: 0.06,
                   ease: "power2.out",
                 },
-                0.62,
+                splitTransitionStartPosition + 0.2,
               )
-              .set(aboutLayer, { pointerEvents: "auto" }, 0.92)
               // Keep the revealed About scene pinned briefly for comfortable reading.
               .to({}, { duration: 0.5 });
           }, aboutSectionStage);
@@ -293,8 +293,8 @@ export default function AboutSplitTransition() {
         handleAboutNavigationRequest,
       );
       window.removeEventListener(
-        CLIENTS_NAVIGATION_REQUEST_EVENT,
-        handleClientsNavigationRequest,
+        WORKS_NAVIGATION_REQUEST_EVENT,
+        handleWorksNavigationRequest,
       );
       window.removeEventListener("hashchange", handleAboutHashNavigation);
       window.removeEventListener("popstate", handleAboutHashNavigation);
@@ -308,12 +308,7 @@ export default function AboutSplitTransition() {
         className={`about-split-stage${isTransitionReady ? " is-transition-ready" : ""}`}
       >
         <div className="about-split-previous-content">
-          <ClientTestimonials
-            isTransitionManaged
-            isMarqueeMotionEnabled={isTransitionReady}
-            isMarqueePaused={isMarqueePaused}
-            onMarqueePauseToggle={() => setIsMarqueePaused((paused) => !paused)}
-          />
+          <FeaturedVideos />
         </div>
         <div ref={aboutLayerRef} className="about-split-about-layer">
           <AboutSection />
@@ -325,17 +320,14 @@ export default function AboutSplitTransition() {
               className="about-split-previous-half about-split-previous-half--left"
               aria-hidden="true"
             >
-              <DecorativeTestimonialsCopy isMarqueePaused={isMarqueePaused} />
+              <DecorativeFeaturedVideosCopy />
             </div>
             <div
               ref={previousSectionRightHalfRef}
               className="about-split-previous-half about-split-previous-half--right"
               aria-hidden="true"
             >
-              <DecorativeTestimonialsCopy isMarqueePaused={isMarqueePaused} />
-            </div>
-            <div ref={splitCaretRef} className="about-split-caret" aria-hidden="true">
-              <span>CUT</span>
+              <DecorativeFeaturedVideosCopy />
             </div>
           </>
         )}

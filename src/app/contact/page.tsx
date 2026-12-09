@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ApertureMark } from "@/components/ApertureMark";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE_BASE_URL, withBasePath } from "@/lib/siteConfig";
 
@@ -14,11 +13,17 @@ export const metadata: Metadata = {
 };
 
 // PLACEHOLDER: Replace these destinations with Ahmed's approved contact details.
-const contactPhoneHref = "tel:+201129673624";
-const contactWhatsAppHref = "https://wa.me/+201129673624";
 const contactEmailHref = "mailto:ahmedhemdan011176@gmail.com";
+const providerWhatsAppNumber =
+  process.env.NEXT_PUBLIC_PROVIDER_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
+const contactPhoneHref = /^\d{8,15}$/.test(providerWhatsAppNumber)
+  ? `tel:+${providerWhatsAppNumber}`
+  : undefined;
+const contactWhatsAppHref = /^\d{8,15}$/.test(providerWhatsAppNumber)
+  ? `https://wa.me/${providerWhatsAppNumber}`
+  : undefined;
 
-function PhoneIcon() {
+function CallIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -88,24 +93,42 @@ export default function ContactPage() {
           </header>
 
           <nav className="contact-icon-links" aria-label="Quick contact links">
-            <a
-              className="contact-icon-link"
-              href={contactPhoneHref}
-              title="Call — 10:00 to 22:00"
-              aria-label="Call — 10:00 to 22:00"
-            >
-              <PhoneIcon />
-            </a>
-            <a
-              className="contact-icon-link"
-              href={contactWhatsAppHref}
-              title="WhatsApp — fastest reply"
-              aria-label="WhatsApp — fastest reply"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon />
-            </a>
+            {contactPhoneHref ? (
+              <Link
+                className="contact-icon-link"
+                href={contactPhoneHref}
+                title="Call Ahmed"
+                aria-label="Call Ahmed"
+              >
+                <CallIcon />
+              </Link>
+            ) : (
+              <span
+                className="contact-icon-link"
+                aria-hidden="true"
+              >
+                <CallIcon />
+              </span>
+            )}
+            {contactWhatsAppHref ? (
+              <Link
+                className="contact-icon-link"
+                href={contactWhatsAppHref}
+                title="Chat with Ahmed on WhatsApp"
+                aria-label="Chat with Ahmed on WhatsApp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+              </Link>
+            ) : (
+              <span
+                className="contact-icon-link"
+                aria-hidden="true"
+              >
+                <WhatsAppIcon />
+              </span>
+            )}
             <a
               className="contact-icon-link"
               href={contactEmailHref}
