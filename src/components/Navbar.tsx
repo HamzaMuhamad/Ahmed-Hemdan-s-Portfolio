@@ -10,10 +10,8 @@ import {
   type MouseEvent,
 } from "react";
 import {
-  ABOUT_NAVIGATION_REQUEST_EVENT,
   PRIMARY_CALL_TO_ACTION,
   PRIMARY_NAVIGATION_ITEMS,
-  WORKS_NAVIGATION_REQUEST_EVENT,
 } from "@/data/navigation";
 import { BASE_PATH, withBasePath } from "@/lib/siteConfig";
 
@@ -69,20 +67,7 @@ function dispatchPinnedSceneNavigationRequest(
     window.history.pushState(null, "", withBasePath(navigationHref));
   }
 
-  const eventName =
-    navigationHref === "/#about"
-      ? ABOUT_NAVIGATION_REQUEST_EVENT
-      : navigationHref === "/#works"
-        ? WORKS_NAVIGATION_REQUEST_EVENT
-        : undefined;
-
-  // Pinned scenes handle their own scrolling through these events.
-  if (eventName) {
-    window.dispatchEvent(new Event(eventName));
-    return;
-  }
-
-  // Every other section: scroll to its real position.
+  // Measure the pin spacer for pinned scenes, then scroll to the section's document position.
   const top = getSectionScrollTop(sectionId);
   if (top !== undefined) scrollToTop(top);
 }

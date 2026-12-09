@@ -14,15 +14,14 @@ export const PRIMARY_NAVIGATION_ITEMS: readonly NavigationItem[] = [
     description: "Selected ad cuts & metrics",
   },
   {
-    // PLACEHOLDER_LINK: Target #about section on / is not built yet (see GEMINI.md).
-    label: "About",
-    href: "/#about",
-    description: "3-second hook craft & pacing",
-  },
-  {
     label: "Works",
     href: "/#works",
     description: "Featured video projects",
+  },
+  {
+    label: "About",
+    href: "/#about",
+    description: "3-second hook craft & pacing",
   },
   {
     label: "Contact",

@@ -251,7 +251,7 @@ export default function PortfolioFooter() {
         </svg>
         <div className="portfolio-footer-top-row">
           <img
-            className="w-25"
+            className="portfolio-footer-logo w-25"
             src={withBasePath("/images/EnglishLogo.png")}
             alt="Laqta Logo"
           />

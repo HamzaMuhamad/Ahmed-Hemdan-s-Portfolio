@@ -2099,11 +2099,13 @@ textarea:focus-visible {
 .about-portrait-image {
   object-fit: cover;
   object-position: right bottom;
+  opacity: 0.5;
 }
 
 @media (min-width: 721px) {
   .about-portrait-image {
     object-position: right 50%;
+    opacity: 1;
   }
 }
 
@@ -2509,12 +2511,12 @@ textarea:focus-visible {
 @media (max-width: 720px) {
   .about-portrait {
     width: 92%;
-    opacity: 0.45;
+    opacity: 0.28;
   }
 
   .about-copy {
     position: absolute;
-    bottom: clamp(42px, 8vh, 76px);
+    bottom: clamp(16px, 3vh, 28px);
     left: 0;
     width: 100%;
     min-height: 0;
@@ -2522,7 +2524,7 @@ textarea:focus-visible {
   }
 
   .about-heading {
-    font-size: clamp(84px, 30vw, 140px);
+    font-size: clamp(84px, 30vw, 140px)k;
   }
 
   .about-biography {
@@ -2536,7 +2538,13 @@ textarea:focus-visible {
 
   .portfolio-footer-top-row {
     min-height: 46px;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .portfolio-footer-logo {
+    width: clamp(48px, 15vw, 64px);
+    height: auto;
+    flex: 0 0 auto;
   }
 
   .footer-lens-mark {
@@ -2545,14 +2553,19 @@ textarea:focus-visible {
   }
 
   .portfolio-footer-navigation {
+    min-width: 0;
+    flex: 1;
+    justify-content: space-between;
     gap: 0;
-    padding: 3px;
+    padding: 2px;
   }
 
   .portfolio-footer-navigation a {
-    min-height: 36px;
-    padding-inline: clamp(8px, 2.5vw, 14px);
-    font-size: clamp(11px, 3.2vw, 13px);
+    min-height: 32px;
+    flex: 0 0 auto;
+    padding-inline: clamp(4px, 1.8vw, 10px);
+    font-size: clamp(9px, 2.8vw, 12px);
+    white-space: nowrap;
   }
 
   .portfolio-footer-main {
@@ -2574,6 +2587,20 @@ textarea:focus-visible {
 
   .back-to-top.is-over-footer {
     bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 451px) and (max-width: 720px) {
+  .portfolio-footer-navigation {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    padding: 3px;
+  }
+
+  .portfolio-footer-navigation a {
+    min-height: 36px;
+    padding-inline: clamp(8px, 2.5vw, 14px);
+    font-size: clamp(11px, 3.2vw, 13px);
   }
 }
 

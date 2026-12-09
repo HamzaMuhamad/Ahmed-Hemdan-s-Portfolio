@@ -286,7 +286,7 @@ export default function PortfolioCallToAction() {
           editing begins.
         </p>
 
-        <div className="relative mt-8 w-full max-w-5xl">
+        <div className="relative mx-auto mt-8 w-full max-w-5xl">
           <span
             ref={horizontalJourneyLineRef}
             className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-5 hidden h-px origin-left bg-[color:rgba(243,233,220,0.34)] md:block"
@@ -337,7 +337,7 @@ export default function PortfolioCallToAction() {
             </span>
           </Link>
 
-          <ul           className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {callToActionTrustItems.map((trustItem) => (
               <li
                 className="portfolio-cta-trust-item inline-flex items-center gap-2 font-sans text-xs text-[color:rgba(243,233,220,0.76)] sm:text-sm"
